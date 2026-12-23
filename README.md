@@ -20,9 +20,9 @@ Both exist twice:
 | Inserter | `inserter/revealins/` (`python -m revealins`) | same crate, module `inserter`, binary `revealins` |
 | GUI | `revealctl/gui_py.py` (analyzer only) | `revealctl/gui.py`: Tk GUI with analyzer **and** inserter, on the Rust library through the Python module `revealctl_rs` (`rust/revealctl-py`) |
 
-The two implementations have the same command lines and the same output, and are verified by
-the same tests (151 replayed Diamond sessions, 40 hardware cases, the Inserter's own output
-for 11 setups, a revealins-built core on hardware). See "Testing" for what is included here.
+The two implementations have the same command lines and the same output. Both were checked
+against Diamond and on hardware with a test suite that is not in this repository (see
+"Testing").
 
 Target: Lattice Diamond 3.14, ECP5 (tested on LFE5UM5G-85F, ECP5-5G evaluation board),
 FT2232H cable (interface A, 0403:6010), Linux.
@@ -93,13 +93,27 @@ python -m revealins ...`. Option reference: `revealctl/README.md`, spec referenc
 `inserter/README.md`, Rust API: `rust/README.md`.
 
 ## Testing
+The checks in this repository are basic. They show that the tool installs and builds, not
+that captures are correct:
 ```sh
-.venv/bin/python -m revealctl.selftest      # Python packages, Rust module, libusb, cable, Tk
-(cd rust && cargo test --release)           # unit tests
+.venv/bin/python -m revealctl.selftest      # Rust module loads; libusb, cable (optional) and Tk found
+(cd rust && cargo test --release)           # a few unit tests: trigger expressions, HDL reader, cable URL
 ```
-The regression suite compares both implementations with recorded Diamond sessions, files
-written by Diamond's Inserter, and captures on an ECP5 board. That material is produced by
-Lattice's tools, so it is kept out of this repository.
+GitHub Actions runs the same checks, installs the Python packages and builds the Rust programs.
+
+Nothing here tests the JTAG protocol, sample decoding, VCD export or the generated
+`.rvl`/`.rvs` files. Those are covered by a separate, private regression suite. It is not
+published because it consists largely of files produced by Lattice's tools. It contains:
+- 151 recorded Diamond Analyzer sessions, replayed scan by scan, with the samples compared
+  to Diamond's own VCD export;
+- 11 setups compared with the files Diamond's Inserter writes;
+- 40 capture cases on an ECP5 board, plus captures from a core built with `revealins`.
+
+To check a change yourself, with Diamond installed:
+- **Analyzer:** capture the same signals with revealctl and with Diamond's Analyzer, and compare
+  the VCD exports.
+- **Inserter:** `revealins make probe.toml --diamond` also runs Diamond's own design rule check
+  on the generated files.
 
 ## Portable install
 `tools/make_dist.sh` builds `dist/revealctl-<version>.tar.gz` (Python packages + wheels for
