@@ -1,0 +1,6 @@
+[workspace]
+members = ["revealctl", "revealctl-py"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3

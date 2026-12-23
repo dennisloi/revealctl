@@ -1,0 +1,4 @@
+# Python packages needed by revealctl (Python >= 3.9). Installed by install.sh from ./wheels.
+pyftdi>=0.57      # FTDI MPSSE access (JTAG)
+pyusb>=1.2        # USB access, used by pyftdi (needs the system libusb-1.0)
+pyserial>=3.5     # used by pyftdi

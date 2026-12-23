@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revealctl"
+version = "1.1.0"
+description = "Open-source host for Lattice Reveal logic-analyzer cores (ECP5) - replaces Diamond's Reveal Analyzer"
+readme = "revealctl/README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["pyftdi>=0.57"]
+
+[project.scripts]
+revealctl = "revealctl.cli:main"
+revealctl-gui = "revealctl.gui:main"
+revealctl-selftest = "revealctl.selftest:main"
+
+[tool.setuptools]
+packages = ["revealctl"]
+
+[tool.setuptools.package-data]
+revealctl = ["README.md"]

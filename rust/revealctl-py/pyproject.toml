@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "revealctl-rs"
+version = "0.1.0"
+description = "Python bindings of the revealctl Rust library (Reveal Analyzer + Inserter replacement)"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[tool.maturin]
+module-name = "revealctl_rs"
+features = ["pyo3/extension-module"]

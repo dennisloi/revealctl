@@ -1,0 +1,16 @@
+[package]
+name = "revealctl-py"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+[dependencies]
+num-bigint = "0.4"
+pyo3 = { version = "0.30.1", features = ["abi3-py39", "num-bigint"] }
+revealctl = { version = "0.1.0", path = "../revealctl" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lib]
+name = "revealctl_rs"
+crate-type = ["cdylib"]

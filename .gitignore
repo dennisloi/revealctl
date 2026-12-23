@@ -1,0 +1,25 @@
+# build / environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+rust/target/
+dist/
+build/
+diamond-fedora/lib/
+diamond-fedora/repro
+
+# recordings and Diamond output: never part of this repository
+captures/
+generated/
+*.bit
+*.lsedata
+*_prim.v
+*_bb.v
+*.ldf
+*.sty
+*.rvl
+*.rvs
+*.vcd
+trace.log
+.recovery
